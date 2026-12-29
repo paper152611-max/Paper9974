@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home Hub ของเรา</title>
+<meta name="claude:search" content="เว็บหน้าแรกภาษาไทยสำหรับทำของขวัญให้แฟนและแก๊งเพื่อน มีซองจดหมาย Open When เค้กเป่าเทียน ตัวนับวัน ควิซ ใบประกาศรางวัล บอร์ดโพสต์อิต และการ์ดสุ่มคำถาม">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Sarabun:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);--bg:#fdeef3;--card:#fff;--ink:#4a2740;--a:#c9446f;--on:#fff;--soft:#fbd9e4;--line:#f0bfd0;color-scheme:light}
+:root[data-zone=squad]{--bg:#ffe45c;--card:#fffdf2;--ink:#171a5c;--a:#2f43e0;--soft:#bff3e4;--line:#171a5c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2a1824;--card:#3a2333;--ink:#ffe9f1;--a:#ff8fb3;--on:#2a1824;--soft:#56314a;--line:#6d4260}:root:not([data-theme=light])[data-zone=squad]{--bg:#141744;--card:#20255f;--ink:#fff7c9;--a:#ffe45c;--on:#171a5c;--soft:#2c4a73;--line:#8d97ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#2a1824;--card:#3a2333;--ink:#ffe9f1;--a:#ff8fb3;--on:#2a1824;--soft:#56314a;--line:#6d4260}
+:root[data-theme=dark][data-zone=squad]{--bg:#141744;--card:#20255f;--ink:#fff7c9;--a:#ffe45c;--on:#171a5c;--soft:#2c4a73;--line:#8d97ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Sarabun,sans-serif}
+main,header{max-width:720px;margin:auto;padding:16px}
+h1,h2,h3,.big{font-family:Mali,cursive;line-height:1.35;margin:0 0 10px}
+h1{font-size:2rem;text-align:center}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.zones button{padding:18px 8px;border-radius:40px 40px 14px 14px;background:#fbd9e4;color:#4a2740;border:3px solid transparent}
+.zones button+button{border-radius:8px;background:#ffe45c;color:#171a5c}
+.zones button[aria-pressed=true]{border-color:var(--ink)}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;padding:10px 16px;background:var(--a);color:var(--on);font-weight:600}
+button.alt{background:var(--soft);color:var(--ink)}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.gift{width:100%;font:700 1.35rem Mali,cursive;padding:18px;margin-top:14px;box-shadow:0 6px 0 var(--line)}
+section{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;margin-bottom:18px}
+[data-zone=squad] section{border-radius:10px;box-shadow:5px 5px 0 var(--line)}
+label{display:block;margin:8px 0;font-weight:600}
+input,textarea,select{display:block;width:100%;margin-top:3px;padding:9px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.swatch{width:40px;height:40px;border-radius:50%;border:3px solid transparent}
+.swatch[aria-pressed=true]{border-color:var(--ink)}
+.big{font-size:1.5rem;background:var(--soft);border-radius:14px;padding:12px;text-align:center}
+.item{border-left:4px solid var(--a);padding:2px 0 8px 12px;margin:10px 0;overflow-wrap:anywhere}
+img,canvas{max-width:100%;border-radius:12px}
+.x{background:none;color:var(--ink);text-decoration:underline;padding:2px 6px;font-weight:400}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.note{color:#3a2a33;padding:12px;min-height:120px;box-shadow:2px 4px 8px #0003;rotate:-2deg;overflow-wrap:anywhere;white-space:pre-wrap}
+.note:nth-child(even){rotate:1.5deg}.note .x{color:#3a2a33}
+#stage{position:fixed;inset:0;overflow:auto;background:var(--bg);z-index:5;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 40px;text-align:center}
+#stage>div{max-width:480px;margin:auto}
+[hidden]{display:none!important}
+.env{width:100%;aspect-ratio:3/2;border-radius:14px;color:#3a2a33;font:700 1.3rem Mali,cursive;margin:10px 0;background-image:linear-gradient(160deg,transparent 49.5%,#fff8 50%),linear-gradient(200deg,transparent 49.5%,#fff8 50%);background-size:100% 70%;background-repeat:no-repeat;display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.paper{background:#fffdf8;color:#3a2a33;border-radius:14px;padding:20px;border-top:12px solid;white-space:pre-wrap;overflow-wrap:anywhere;animation:up .6s}
+@keyframes up{from{transform:translateY(60px) scale(.9);opacity:0}}
+.candles{display:flex;justify-content:center;gap:12px}
+.candle{background:none;padding:0;font-size:2.4rem;width:44px}
+.stick{display:block;width:10px;height:44px;margin:auto;background:repeating-linear-gradient(45deg,#fff 0 5px,var(--a) 5px 10px)}
+.cake{height:120px;border-radius:18px 18px 6px 6px;border-top:26px solid #fff6e8}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9;width:100%;height:100%}
+body{font:14.5px/1.75 Mali,Sarabun,sans-serif;background-image:radial-gradient(var(--line) 1.5px,transparent 2px);background-size:24px 24px}
+[data-zone=squad] body{background-image:radial-gradient(#2f43e033 4px,transparent 5px);background-size:34px 34px}
+h1{font-size:1.9rem}h2{font-size:1.5rem;text-align:center;color:var(--a)}h3{font-size:1.1rem}
+.big{font-size:1.05rem;font-weight:600}
+.zones button{font-size:1rem;line-height:1.5;padding:14px 8px}.zones button[aria-pressed=true]{border-style:dashed;translate:0 -3px}
+button{border-radius:99px;transition:scale .15s}button:active{scale:.93}
+.gift{font-size:1.15rem;padding:14px}
+section,[data-zone=squad] section{position:relative;border-radius:28px;margin-bottom:30px;padding:26px 18px 18px;box-shadow:0 7px 0 var(--soft)}
+section::before{content:'';position:absolute;top:-11px;left:calc(50% - 44px);width:88px;height:22px;rotate:-3deg;background:repeating-linear-gradient(45deg,var(--soft) 0 7px,var(--line) 7px 14px);opacity:.9;border-radius:3px}
+input,textarea,select{border-radius:16px;padding:9px 13px}
+#maker h2::before{content:'💌 '}section:nth-of-type(2) h2::before{content:'⏳ '}#quizBox h2::before{content:'💘 '}#awardBox h2::before{content:'🏆 '}section:nth-of-type(5) h2::before{content:'📌 '}section:nth-of-type(6) h2::before{content:'🃏 '}
+#mascot{display:block;margin:0 auto;background:none;font-size:3.4rem;padding:0;animation:bob 2.4s ease-in-out infinite}
+#say{text-align:center;margin:0 0 10px}
+@keyframes bob{50%{translate:0 -7px}}
+.pop{position:fixed;pointer-events:none;z-index:12;animation:pop .8s ease-out forwards}
+@keyframes pop{to{translate:0 -60px;opacity:0;scale:1.5}}
+#lock{position:fixed;inset:0;z-index:8;overflow:auto;background:var(--bg);display:grid;place-items:center;padding:20px;text-align:center}
+#lock>div{width:min(100%,300px);background:var(--card);border:2px dashed var(--line);border-radius:36px;padding:22px}
+#face{font-size:4rem;line-height:1.2}#dots{font-size:1.6rem;letter-spacing:8px;color:var(--a)}
+#pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;justify-items:center}
+#pad button{width:64px;height:64px;padding:0;font-size:1.2rem;background:var(--soft);color:var(--ink)}
+.no{animation:shake .4s}@keyframes shake{25%{translate:-10px 0}75%{translate:10px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.pop{display:none}}
+</style>
+</head>
+<body>
+<div id="lock" role="dialog" aria-label="ใส่รหัสเข้าเว็บ"><div><div id="face">🐰</div><h2>บ้านลับของเรา</h2><div id="hint" aria-live="polite">ใส่รหัส 4 หลักก่อนเข้าบ้านน้า</div><div id="dots">♡♡♡♡</div><div id="pad"></div></div></div>
+<header>
+<button id="mascot" aria-label="ทักทายน้อง">🐰</button><p id="say" aria-live="polite">แตะน้องดูสิ มีอะไรจะบอก</p>
+<h1 id="title"></h1>
+<div class="zones"><button class="big" data-z="sweet">💞 โซนแฟน<br><small>Sweet Mode</small></button><button class="big" data-z="squad">🤪 โซนแก๊งเพื่อน<br><small>Squad Mode</small></button></div>
+<button class="gift" id="go">🎁 สร้างของขวัญให้คนพิเศษ</button>
+</header>
+<main>
+<section id="maker">
+<h2>เครื่องสร้างเซอร์ไพรส์</h2>
+<label>เลือกแบบ<select id="tpl"><option value="letter">💌 ซองจดหมาย Open When…</option><option value="cake">🎂 เค้กวันเกิดเป่าเทียน</option></select></label>
+<label>ชื่อผู้รับ<input id="to" maxlength="30" placeholder="เช่น มิ้นท์"></label>
+<label id="whenBox">เปิดเมื่อ…<input id="when" list="whens" maxlength="30" placeholder="คิดถึง"><datalist id="whens"><option>คิดถึง<option>ท้อ<option>นอนไม่หลับ<option>อยากยิ้ม</datalist></label>
+<label>ข้อความลับ<textarea id="msg" rows="4" maxlength="600"></textarea></label>
+<label>รูปภาพ (ไม่ใส่ก็ได้)<input id="pic" type="file" accept="image/*"></label>
+<b>สีธีม</b><div class="row" id="colors"></div>
+<div class="row"><button id="make">สร้างแล้วดูแบบผู้รับ</button></div>
+<div id="saved"></div>
+</section>
+
+<section>
+<h2 id="storyH"></h2>
+<label>วันแรกที่รู้จักกัน<input type="datetime-local" id="since"></label>
+<div class="big" id="sinceOut"></div>
+<label id="nextL"><span></span><input type="datetime-local" id="next"></label>
+<div class="big" id="nextOut"></div>
+<h3 style="margin-top:16px">การ์ดความทรงจำ</h3>
+<label>วันที่<input type="date" id="mDate"></label><label>เกิดอะไรขึ้น<input id="mText" maxlength="200"></label>
+<button id="addM">เพิ่มความทรงจำ</button><div id="timeline"></div>
+</section>
+
+<section id="quizBox">
+<h2>ควิซรู้จักกันดีแค่ไหน?</h2>
+<p>ตั้ง 3–5 ข้อ กรอกคำตอบที่ถูกกับคำตอบหลอก แล้วส่งเครื่องให้แฟนเล่น</p>
+<div id="qs"></div>
+<div class="row"><button class="alt" id="addQ">เพิ่มคำถาม</button><button id="play">เริ่มเล่นควิซ</button></div>
+</section>
+
+<section id="awardBox">
+<h2>ใบประกาศรางวัลประจำแก๊ง</h2>
+<label>ชื่อรางวัล<input id="aTitle" maxlength="40" list="aw" value="รางวัลคนมาสายตลอดกาล"><datalist id="aw"><option>รางวัลตัวแบกประจำกลุ่ม<option>รางวัลคนมาสายตลอดกาล<option>รางวัลเจ้าแม่แคนเซิลนัด</datalist></label>
+<label>ชื่อเพื่อน<input id="aName" maxlength="30" placeholder="เช่น บอส"></label>
+<label>คำบรรยาย<textarea id="aDesc" rows="3" maxlength="160">บอกว่า “ใกล้ถึงแล้ว” ทั้งที่ยังไม่อาบน้ำ</textarea></label>
+<button id="draw">สร้างใบประกาศ</button>
+<div id="certBox" hidden><canvas id="cert" width="1080" height="1350" hidden></canvas><p><img id="certImg" alt="ใบประกาศรางวัล"></p><button id="save" hidden>บันทึกเป็นรูปภาพ</button><p id="saveNote">กดค้างที่รูปเพื่อบันทึก แล้วส่งเข้าแชตกลุ่มได้เลย</p></div>
+</section>
+
+<section>
+<h2>Memory Wall</h2>
+<label>จากใคร<input id="wFrom" maxlength="30"></label><label>ฝากข้อความ<textarea id="wText" rows="2" maxlength="160"></textarea></label>
+<button id="addW">แปะโพสต์อิต</button><div class="wall" id="wall" style="margin-top:14px"></div>
+</section>
+
+<section>
+<h2>การ์ดสุ่มชวนคุย</h2>
+<div class="row"><button data-d="0">😂 สายฮา</button><button data-d="1">🌙 สายลึกซึ้ง</button><button data-d="2">📼 ย้อนความหลัง</button></div>
+<div class="big" id="card" aria-live="polite">เลือกหมวดแล้วจั่วการ์ดได้เลย</div>
+</section>
+</main>
+<div id="stage" hidden><div><p><button class="alt" id="close">กลับไปหน้าสร้าง</button></p><div id="view"></div></div></div>
+<canvas id="fx"></canvas>
+<script>
+const $=id=>document.getElementById(id),root=document.documentElement;
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+let S={zone:'sweet',gifts:[],d:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem('hub'))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem('hub',JSON.stringify(S))}catch(e){alertLine('พื้นที่เก็บเต็ม ข้อมูลล่าสุดจะหายเมื่อปิดหน้า')}};
+const alertLine=t=>{$('saved').prepend(el('p',{textContent:t}))};
+const Z=()=>S.d[S.zone]||(S.d[S.zone]={since:'',next:'',mem:[],wall:[],qs:null});
+const del=(list,i,after)=>el('button',{className:'x',textContent:'ลบ',onclick(){list.splice(i,1);save();after()}});
+
+const COLORS=['#f48fb1','#ffb74d','#81c784','#64b5f6','#b39ddb'];let color=COLORS[0],pic='';
+COLORS.forEach((c,i)=>{const b=el('button',{className:'swatch',ariaLabel:'สีที่ '+(i+1),onclick(){color=c;[...$('colors').children].forEach(x=>x.ariaPressed=x===b)}});b.style.background=c;b.ariaPressed=!i;$('colors').append(b)});
+$('tpl').onchange=()=>$('whenBox').hidden=$('tpl').value==='cake';
+$('pic').onchange=()=>{const f=$('pic').files[0];pic='';if(!f)return;const im=new Image();im.onload=()=>{const k=Math.min(1,600/Math.max(im.width,im.height)),c=el('canvas',{width:im.width*k,height:im.height*k});c.getContext('2d').drawImage(im,0,0,c.width,c.height);pic=c.toDataURL('image/jpeg',.7);URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)};
+
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=$('fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const p=Array.from({length:150},(_,i)=>({x:c.width/2,y:c.height*.55,vx:(Math.random()-.5)*16,vy:-Math.random()*17-3,c:COLORS[i%5]}));let n=0;(function f(){x.clearRect(0,0,c.width,c.height);p.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.4;q.vx*=.98;x.fillStyle=q.c;x.fillRect(q.x,q.y,8,12)});if(++n<110)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+const open=(...k)=>{$('view').replaceChildren(...k);$('stage').hidden=false;document.body.style.overflow='hidden';$('stage').scrollTop=0};
+$('close').onclick=()=>{$('stage').hidden=true;document.body.style.overflow=''};
+function paper(g,head){const p=el('div',{className:'paper'},el('h2',{textContent:head}),el('p',{textContent:g.msg||'รักและคิดถึงเสมอนะ'}));p.style.borderColor=g.color;if(g.pic)p.append(el('img',{src:g.pic,alt:'รูปแนบ'}));return p}
+function show(g){
+ const name=g.to||'คนพิเศษ';
+ if(g.tpl==='letter'){const all=S.gifts.filter(x=>x.tpl==='letter'&&x.to===g.to);
+  open(el('h2',{textContent:'จดหมายถึง '+name}),el('p',{textContent:'แตะซองเพื่อเปิด'}),...all.map(l=>{const b=el('button',{className:'env',textContent:'เปิดเมื่อ'+(l.when||'คิดถึง')});b.style.backgroundColor=l.color;b.onclick=()=>{b.replaceWith(paper(l,'ถึง '+name));confetti()};return b}));return}
+ let left=5;const info=el('p',{textContent:'อธิษฐาน แล้วแตะเปลวไฟเพื่อดับเทียน'}),row=el('div',{className:'candles'}),box=el('div');
+ for(let i=0;i<5;i++){const f=el('span',{textContent:'🔥'}),b=el('button',{className:'candle',ariaLabel:'ดับเทียน'},f,el('span',{className:'stick'}));b.onclick=()=>{if(!f.textContent)return;f.textContent='';if(!--left){info.textContent='เย้! คำอธิษฐานส่งแล้ว';box.append(paper(g,'สุขสันต์วันเกิด '+name));confetti()}};row.append(b)}
+ const cake=el('div',{className:'cake'});cake.style.background=g.color;
+ open(el('h2',{textContent:'เค้กของ '+name}),info,row,cake,box)}
+$('make').onclick=()=>{const g={tpl:$('tpl').value,to:$('to').value.trim(),when:$('when').value.trim(),msg:$('msg').value.trim(),color,pic};S.gifts.push(g);save();gifts();show(g)};
+function gifts(){$('saved').replaceChildren(...S.gifts.map((g,i)=>el('div',{className:'item'},(g.tpl==='cake'?'🎂 ':'💌 เปิดเมื่อ'+(g.when||'คิดถึง')+' · ')+(g.to||'คนพิเศษ')+' ',el('button',{className:'x',textContent:'เปิดดู',onclick:()=>show(g)}),del(S.gifts,i,gifts))))}
+
+const parts=ms=>{const m=Math.floor(ms/1000);return `${Math.floor(m/86400)} วัน ${Math.floor(m%86400/3600)} ชม. ${Math.floor(m%3600/60)} นาที ${m%60} วิ`};
+function tick(){const d=Z(),now=Date.now(),a=Date.parse(d.since),b=Date.parse(d.next);
+ $('sinceOut').textContent=!d.since?'เลือกวันแรกเพื่อเริ่มนับ':a>now?'เลือกวันที่ผ่านมาแล้วนะ':'รู้จักกันมาแล้ว '+parts(now-a);
+ $('nextOut').textContent=!d.next?'เลือกวันสำคัญเพื่อนับถอยหลัง':b>now?'อีก '+parts(b-now):'ถึงวันนั้นแล้ว! 🎉'}
+setInterval(tick,1000);
+['since','next'].forEach(k=>$(k).onchange=()=>{Z()[k]=$(k).value;save();tick()});
+function timeline(){const m=Z().mem;m.sort((a,b)=>a.date.localeCompare(b.date));$('timeline').replaceChildren(...m.map((x,i)=>el('div',{className:'item'},el('b',{textContent:new Date(x.date+'T00:00').toLocaleDateString('th-TH',{dateStyle:'long'})}),el('div',{textContent:x.text}),del(m,i,timeline))))}
+$('addM').onclick=()=>{const date=$('mDate').value,text=$('mText').value.trim();if(!date||!text){(date?$('mText'):$('mDate')).focus();return}Z().mem.push({date,text});$('mText').value='';save();timeline()};
+
+const NOTES=['#fff3a6','#ffd1dc','#c8f2d4','#cfe3ff'];
+function wall(){const w=Z().wall;$('wall').replaceChildren(...w.map((x,i)=>{const n=el('div',{className:'note'},x.text+'\n— '+(x.from||'ใครบางคน')+'\n',del(w,i,wall));n.style.background=NOTES[i%4];return n}))}
+$('addW').onclick=()=>{const text=$('wText').value.trim();if(!text){$('wText').focus();return}Z().wall.push({text,from:$('wFrom').value.trim()});$('wText').value='';save();wall()};
+
+const F=[['q','คำถาม'],['ok','คำตอบที่ถูก'],['no','คำตอบหลอก (คั่นด้วย , )'],['sweet','ข้อความหวานเมื่อตอบถูก'],['tease','ข้อความแซวเมื่อตอบผิด']];
+const sample=()=>[['เราเจอกันที่ไหน?','ร้านกาแฟ','ห้องสมุด, ป้ายรถเมล์'],['ของกินโปรดเราคืออะไร?','ส้มตำ','ซูชิ, พิซซ่า'],['สีที่เราชอบคือสีอะไร?','ฟ้า','ชมพู, เขียว']].map(([q,ok,no])=>({q,ok,no,sweet:'เก่งมาก รู้ใจที่สุดเลย 💗',tease:'งอนแล้วนะ จำไม่ได้ได้ไง 😤'}));
+function quizForm(){const d=S.d.sweet||(S.d.sweet={since:'',next:'',mem:[],wall:[]});const qs=d.qs||(d.qs=sample());
+ $('qs').replaceChildren(...qs.map((q,i)=>el('details',{className:'item',open:!i},el('summary',{textContent:'ข้อ '+(i+1)}),...F.map(([k,t])=>el('label',{},t,el('input',{value:q[k]||'',oninput(){q[k]=this.value;save()}}))),...(qs.length>3?[del(qs,i,quizForm)]:[]))));
+ $('addQ').hidden=qs.length>=5}
+$('addQ').onclick=()=>{S.d.sweet.qs.push({});save();quizForm()};
+$('play').onclick=()=>{const qs=S.d.sweet.qs.filter(q=>q.q&&q.ok&&q.no);if(!qs.length){open(el('p',{textContent:'กรอกคำถาม คำตอบที่ถูก และคำตอบหลอกก่อนนะ'}));return}let i=0,score=0;
+ (function ask(){const q=qs[i];if(!q){open(el('h2',{textContent:`ได้ ${score} จาก ${qs.length} คะแนน`}),el('p',{className:'big',textContent:score===qs.length?'แฟนตัวจริง! 💍':'ไปเดตติวเข้มกันหน่อยนะ'}));confetti();return}
+  const out=el('p',{className:'big',hidden:true}),next=el('button',{textContent:'ต่อไป',hidden:true,onclick(){i++;ask()}});
+  const opts=[q.ok,...q.no.split(',').map(s=>s.trim()).filter(Boolean)].map(t=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(([,t])=>el('button',{className:'alt',textContent:t,onclick(){const win=t===q.ok;if(win){score++;confetti()}out.textContent=win?(q.sweet||'ถูกต้อง 💗'):(q.tease||'ผิดจ้า')+' (เฉลย: '+q.ok+')';out.hidden=next.hidden=false;opts.forEach(b=>b.disabled=true)}}));
+  const list=el('div',{className:'row'},...opts);list.style.justifyContent='center';
+  open(el('h2',{textContent:q.q}),list,out,next)})()};
+
+function wrap(x,text,y,w,h){const seg=window.Intl&&Intl.Segmenter?[...new Intl.Segmenter('th',{granularity:'word'}).segment(text)].map(s=>s.segment):[...text];let line='';for(const s of seg){if(line&&x.measureText(line+s).width>w){x.fillText(line,540,y);y+=h;line=s}else line+=s}x.fillText(line,540,y)}
+$('draw').onclick=async()=>{try{await Promise.all([document.fonts.load('700 60px Mali','ก'),document.fonts.load('40px Sarabun','ก')])}catch(e){}
+ const c=$('cert'),x=c.getContext('2d');x.fillStyle='#ffe45c';x.fillRect(0,0,1080,1350);x.fillStyle='#fffdf2';x.fillRect(60,60,960,1230);x.strokeStyle='#2f43e0';x.lineWidth=14;x.strokeRect(95,95,890,1160);x.textAlign='center';
+ const t=(s,y,size,col)=>{x.fillStyle=col;do x.font=`700 ${size}px Mali,sans-serif`;while(x.measureText(s).width>820&&--size>20);x.fillText(s,540,y)};
+ t('🏆',310,170,'#000');t('ใบประกาศเกียรติคุณ',440,48,'#171a5c');t($('aTitle').value||'รางวัลพิเศษ',560,72,'#2f43e0');t('ขอมอบแด่',680,40,'#171a5c');t($('aName').value||'เพื่อนรัก',815,110,'#c9246a');
+ x.fillStyle='#171a5c';x.font='42px Sarabun,sans-serif';wrap(x,$('aDesc').value.replace(/\n/g,' '),930,760,66);t('ด้วยรักจากแก๊งเพื่อน',1200,36,'#2f43e0');
+ $('certImg').src=c.toDataURL('image/png');$('certBox').hidden=false};
+(async()=>{const dl=window.claude?await claude.use('downloads'):{save:async({filename,data})=>{const a=el('a',{href:URL.createObjectURL(data),download:filename});document.body.append(a);a.click();a.remove()}};if(!dl)return;$('save').hidden=false;$('saveNote').textContent='กดบันทึก แล้วส่งรูปเข้าแชตกลุ่มได้เลย';$('save').onclick=()=>$('cert').toBlob(async b=>{try{await dl.save({filename:'award.png',data:b})}catch(e){$('saveNote').textContent='ยังไม่ได้บันทึก ลองกดอีกครั้ง หรือกดค้างที่รูป'}})})();
+
+const DECK=[['ถ้าเราเป็นอาหารได้ 1 เมนู จะเป็นอะไร?','เรื่องน่าอายที่สุดที่เคยทำคืออะไร?','เลียนแบบคนตรงข้ามให้ดูหน่อย','ถ้าติดเกาะร้าง จะทิ้งใครในวงก่อน?','แอปไหนในมือถือที่ไม่อยากให้ใครรู้ว่าใช้บ่อย?','มุกที่ฮาคนเดียวล่าสุดคืออะไร?'],['ช่วงนี้มีอะไรที่แบกไว้อยู่ไหม?','เมื่อไหร่ที่รู้สึกว่าถูกรักที่สุด?','อยากให้อีก 5 ปีเป็นแบบไหน?','คำชมที่ยังจำได้ถึงวันนี้คืออะไร?','อะไรที่อยากขอบคุณเรา แต่ยังไม่เคยพูด?','เวลาท้อ อยากให้อยู่ข้าง ๆ แบบไหน?'],['ความประทับใจแรกที่มีต่อกันคืออะไร?','ทริปไหนที่อยากย้อนกลับไปที่สุด?','เพลงไหนที่ฟังแล้วนึกถึงช่วงนั้น?','เรื่องที่เคยทะเลาะกันแต่ตอนนี้ขำแล้ว?','วันไหนที่รู้ว่าเราสนิทกันจริง ๆ?','ของชิ้นไหนที่ยังเก็บไว้เพราะมีความหลัง?']];
+let last='';document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const l=DECK[b.dataset.d].filter(q=>q!==last);last=l[Math.random()*l.length|0];$('card').textContent=last});
+
+function zone(z){S.zone=z;root.dataset.zone=z;save();const s=z==='sweet';
+ $('title').textContent=s?'บ้านเล็ก ๆ ของเราสองคน':'ฐานทัพแก๊งตัวตึง';
+ document.querySelectorAll('[data-z]').forEach(b=>b.ariaPressed=b.dataset.z===z);
+ $('storyH').textContent=s?'เรื่องราวของเรา':'ตำนานแก๊ง';$('nextL').firstChild.textContent=s?'วันสำคัญครั้งต่อไป':'วันนัดรวมตัวครั้งหน้า';
+ $('quizBox').hidden=!s;$('awardBox').hidden=s;const d=Z();$('since').value=d.since;$('next').value=d.next;tick();timeline();wall()}
+document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>zone(b.dataset.z));
+$('go').onclick=()=>{$('maker').scrollIntoView({behavior:'smooth'});$('to').focus({preventScroll:true})};
+quizForm();gifts();zone(S.zone);
+const behind=[...document.querySelectorAll('header,main')];let code='';
+function lock(on){$('lock').hidden=!on;behind.forEach(e=>e.inert=on);document.body.style.overflow=on?'hidden':'';code='';$('dots').textContent='♡♡♡♡';$('face').textContent='🐰';try{sessionStorage.setItem('open',on?'':'1')}catch(e){}}
+function press(k){if($('lock').hidden||code.length>=4)return;code=k==='ลบ'?code.slice(0,-1):code+k;$('dots').textContent='♥'.repeat(code.length)+'♡'.repeat(4-code.length);$('face').textContent=code?'🙈':'🐰';if(code.length<4)return;
+ if(code==='1234'){$('face').textContent='🥳';$('hint').textContent='ถูกต้อง ยินดีต้อนรับกลับบ้าน';setTimeout(()=>{lock(false);confetti()},600)}else{$('face').textContent='🥺';$('hint').textContent='ยังไม่ใช่น้า ลองอีกที';const b=$('lock').firstChild;b.classList.add('no');setTimeout(()=>{b.classList.remove('no');code='';$('dots').textContent='♡♡♡♡'},500)}}
+['1','2','3','4','5','6','7','8','9','','0','ลบ'].forEach(k=>$('pad').append(k?el('button',{textContent:k,onclick:()=>press(k)}):el('span')));
+addEventListener('keydown',e=>{if(/^\d$/.test(e.key))press(e.key);else if(e.key==='Backspace'&&!$('lock').hidden)press('ลบ')});
+let open1='';try{open1=sessionStorage.getItem('open')}catch(e){}lock(!open1);
+const SAY=['วันนี้น่ารักจังเลย','อย่าลืมดื่มน้ำนะ','คิดถึงใครอยู่ ทักไปเลย','เก่งมากแล้วนะวันนี้','กอดหนึ่งที 🤗'];let n=0;
+$('mascot').onclick=()=>{$('say').textContent=SAY[n++%SAY.length]};
+addEventListener('pointerdown',e=>{const s=S.zone==='sweet'?['💗','🌸','✨']:['⭐','🎈','✨'],h=el('span',{className:'pop',textContent:s[Math.random()*3|0]});h.style.left=e.clientX-8+'px';h.style.top=e.clientY-14+'px';document.body.append(h);setTimeout(()=>h.remove(),800)});
+main=document.querySelector('main');main.after(el('p',{style:'text-align:center'},el('button',{className:'alt',textContent:'🔒 ล็อกบ้าน',onclick(){$('hint').textContent='ใส่รหัส 4 หลักก่อนเข้าบ้านน้า';$('stage').hidden=true;lock(true);scrollTo(0,0)}})));
+</script>
+</body>
+</html>
